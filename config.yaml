@@ -1,0 +1,103 @@
+# =============================================================
+# 実験パラメータ設定ファイル
+# WobbleStereo + 4ストローク予備実験 v1.0
+# =============================================================
+
+# ----- 実験全体 -----
+experiment:
+  name: "wobble_stereo_four_stroke"
+  version: "v1.0"
+  output_base_dir: "../data"
+
+# ----- 装置仕様 -----
+# COBRA150 Venom 曲面ドームスクリーン + プロジェクタ
+display:
+  device: "COBRA150_Venom"
+  resolution_width: 3840         # 4K相当(実機による)
+  resolution_height: 2160
+  refresh_rate_hz: 60            # 実測値に合わせて更新する
+  horizontal_fov_deg: 150
+  vertical_fov_deg: 66
+  pixels_per_degree: 35.5        # 1.69 arcmin/pix の逆数換算
+  observation_distance_mm: 900   # ドーム中心からの観察距離
+  fullscreen: true
+  background_luminance: 0.5      # 中間グレー(0.0-1.0)
+
+# ----- 刺激パラメータ -----
+stimulus:
+  bandpass_noise:
+    center_cpd: 3.0              # 中心空間周波数 (cycles/degree)
+    bandwidth_oct: 1.0           # 帯域幅(片側、octave)
+    image_width_deg: 150         # 表示する刺激の視野角
+    image_height_deg: 66
+
+  # 予備実験1: 4条件(WobbleStereo 単体)
+  preliminary_1_conditions:
+    - {switch_period_ms: 100, disparity_arcmin: 10, four_stroke: "none"}
+    - {switch_period_ms: 100, disparity_arcmin: 20, four_stroke: "none"}
+    - {switch_period_ms: 200, disparity_arcmin: 10, four_stroke: "none"}
+    - {switch_period_ms: 200, disparity_arcmin: 20, four_stroke: "none"}
+
+  # 予備実験2: 12条件(WobbleStereo + 4ストローク)
+  preliminary_2_conditions:
+    - {switch_period_ms: 100, disparity_arcmin: 10, four_stroke: "none"}
+    - {switch_period_ms: 100, disparity_arcmin: 10, four_stroke: "positive"}
+    - {switch_period_ms: 100, disparity_arcmin: 10, four_stroke: "negative"}
+    - {switch_period_ms: 100, disparity_arcmin: 20, four_stroke: "none"}
+    - {switch_period_ms: 100, disparity_arcmin: 20, four_stroke: "positive"}
+    - {switch_period_ms: 100, disparity_arcmin: 20, four_stroke: "negative"}
+    - {switch_period_ms: 200, disparity_arcmin: 10, four_stroke: "none"}
+    - {switch_period_ms: 200, disparity_arcmin: 10, four_stroke: "positive"}
+    - {switch_period_ms: 200, disparity_arcmin: 10, four_stroke: "negative"}
+    - {switch_period_ms: 200, disparity_arcmin: 20, four_stroke: "none"}
+    - {switch_period_ms: 200, disparity_arcmin: 20, four_stroke: "positive"}
+    - {switch_period_ms: 200, disparity_arcmin: 20, four_stroke: "negative"}
+
+# ----- 試行構造 -----
+trial:
+  duration_sec: 60               # 1試行の長さ
+  inter_trial_rest_sec: 15       # 試行間休憩
+  trials_per_condition: 3        # 各条件の試行数
+  inter_block_rest_sec: 120      # ブロック間休憩
+  randomize_order: true          # 条件提示順序のランダム化
+  fourstroke_order_constraint: true  # 連続試行で同方向の4ストロークを避ける
+
+# ----- 中間休憩(予備1と予備2の間) -----
+mid_experiment_break:
+  duration_min: 15
+
+# ----- 主観報告ボタン -----
+# A: 振動(双方向に揺れる感じ)
+# B: 方向性 +(一方向に流れる感じ)
+# C: 方向性 −(B と反対方向に流れる感じ)
+# D: その他(該当なし、両方、判別不能等)
+button_mapping:
+  A: "a"
+  B: "b"
+  C: "c"
+  D: "d"
+
+# ----- M5Stack -----
+m5stack:
+  enabled: true                  # M5Stack を使用するか
+  communication: "serial"        # "serial" or "wifi"
+  port: "COM3"                   # 環境に応じて(Linux: /dev/ttyUSB0, Mac: /dev/cu.usbserial-*)
+  baudrate: 115200
+  sampling_rate_hz: 100
+  device_type: "M5Stack_Core2"   # 機種に応じて
+  read_timeout_sec: 1.0
+
+# ----- 練習試行 -----
+practice:
+  enable: true
+  num_trials: 3
+  duration_sec: 30               # 練習用は短めに
+  # 練習用条件(本実験で使う代表的な条件)
+  conditions:
+    - {switch_period_ms: 100, disparity_arcmin: 10, four_stroke: "none"}
+    - {switch_period_ms: 200, disparity_arcmin: 20, four_stroke: "none"}
+    - {switch_period_ms: 100, disparity_arcmin: 20, four_stroke: "positive"}
+
+# ----- 実験者 -----
+experimenter:
+  name: "Hatano"

@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual Environments
+venv/
+.env
+.venv/
+env/
+ENV/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Project specific: Experimental results, logs, test outputs
+test_output/
+logs/
+*.log
+data/
+results/
+experiments/
+out/
+build/
+dist/
+
+# Ignore large data files typically generated during experiments
+*.csv
+*.npy
+*.npz
+*.hdf5
+*.h5
+*.pickle
+*.pkl
